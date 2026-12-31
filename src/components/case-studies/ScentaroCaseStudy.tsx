@@ -1,11 +1,14 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SCENTARO_CASE_STUDY } from '../../data/caseStudies';
+import { PRD_MVP_BY_ID } from '../../data/prdMvp';
 import type { ProjectItem } from '../../data/portfolio';
 import {
   CaseStudyBackLink,
   CaseStudyFooterPager,
   EditorialImage,
 } from '../CaseStudyShared';
+import { ScentaroAiDemo } from '../LiveAiDemos';
+import { OnePagePrdMvp } from '../OnePagePrdMvp';
 
 interface ScentaroCaseStudyProps {
   onBack: () => void;
@@ -236,6 +239,36 @@ export function ScentaroCaseStudy({
           </div>
         </div>
       </section>
+
+      {/* Live AI Fragrance Studio */}
+      <section
+        id="scentaro-ai-studio"
+        aria-labelledby="scentaro-ai-heading"
+        className="border-t border-[#E5E7EB] bg-[#F8F9FA] py-16 sm:py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-[62ch]">
+            <p className="text-[13px] font-medium text-[#2563EB]">
+              Live AI Prototype
+            </p>
+            <h2
+              id="scentaro-ai-heading"
+              className="mt-2 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-normal leading-[1.15] tracking-[-0.02em] text-[#1F2937]"
+            >
+              Try the Scentaro AI Fragrance Studio
+            </h2>
+            <p className="mt-3 text-[14.5px] leading-[1.68] text-[#334155]">
+              Ask in natural language, explore Smart Match, plan occasions, pair scents, or find gifts — powered live inside this portfolio.
+            </p>
+          </div>
+
+          <div className="mt-8">
+            <ScentaroAiDemo />
+          </div>
+        </div>
+      </section>
+
+      <OnePagePrdMvp data={PRD_MVP_BY_ID.scentaro} surface="subtle" />
 
       {/* Outcome */}
       <section

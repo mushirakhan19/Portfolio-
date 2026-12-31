@@ -292,7 +292,7 @@ export const SCENTARO_CASE_STUDY = {
   title: 'Scentaro',
   subtitle: 'D2C Fragrance Product',
   statusLabel: 'Live Website Available',
-  liveUrl: 'https://d2c-di9aidm8r-project-ec2d.vercel.app/',
+  liveUrl: 'https://d2c-app-7bcq.vercel.app/',
   heroImage: '/src/assets/images/cs_scentaro_hero_1798563135596.jpg',
   heroImageAlt:
     'Sculptural glass fragrance bottle with matte muted plum cap on a dark charcoal slate plinth against a deep matte backdrop.',

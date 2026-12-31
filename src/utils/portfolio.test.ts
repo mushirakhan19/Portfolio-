@@ -48,7 +48,7 @@ test('live website links match brief exactly for all three projects', () => {
   assert.equal(getProjectStatusLabel(stayscope), 'Live Product');
 
   assert.ok(scentaro && hasLiveWebsite(scentaro));
-  assert.equal(scentaro.liveUrl, 'https://d2c-di9aidm8r-project-ec2d.vercel.app/');
+  assert.equal(scentaro.liveUrl, 'https://d2c-app-7bcq.vercel.app/');
   assert.equal(getProjectStatusLabel(scentaro), 'Live Product');
 
   const jobApp = SELECTED_WORK.find((p) => p.id === 'job-app');
@@ -85,7 +85,8 @@ test('contact links configure live LinkedIn and Email while keeping Resume edita
   assert.equal(linkedin && isPlaceholderContact(linkedin), false);
   assert.equal(email?.href, 'mailto:mushirakhan070@gmail.com');
   assert.equal(email && isPlaceholderContact(email), false);
-  assert.equal(resume && isPlaceholderContact(resume), true);
+  assert.equal(resume?.href, '/assets/aistudio/Mushira_Khan_PM_CV1__5__03f49d01.pdf');
+  assert.equal(resume && isPlaceholderContact(resume), false);
 });
 
 test('url validation and stage clamping handle edge cases safely', () => {
@@ -145,7 +146,7 @@ test('case studies preserve exact brief links, labels, and solution counts', () 
   );
   assert.equal(
     SCENTARO_CASE_STUDY.liveUrl,
-    'https://d2c-di9aidm8r-project-ec2d.vercel.app/',
+    'https://d2c-app-7bcq.vercel.app/',
   );
   assert.equal(SCENTARO_CASE_STUDY.solutions.length, 5);
   assert.deepEqual(

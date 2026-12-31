@@ -1,12 +1,19 @@
 import { useState } from 'react';
-import { ArrowDown, ImagePlus } from 'lucide-react';
+import { ArrowDown, Sparkles } from 'lucide-react';
+import { PRD_MVP_BY_ID } from '../data/prdMvp';
 import {
   AI_PRODUCT_WORKFLOWS,
   type AiWorkflowProject,
 } from '../data/sections';
+import { AiInterviewerDemo, AiStudioDemo } from './LiveAiDemos';
+import { OnePagePrdMvp } from './OnePagePrdMvp';
+
+type CardTab = 'live' | 'prd';
 
 function WorkflowCard({ project }: { project: AiWorkflowProject }) {
   const [selectedStep, setSelectedStep] = useState(0);
+  const [activeTab, setActiveTab] = useState<CardTab>('live');
+  const prdData = PRD_MVP_BY_ID[project.id];
 
   return (
     <article className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
@@ -65,23 +72,35 @@ function WorkflowCard({ project }: { project: AiWorkflowProject }) {
             </div>
           </div>
 
-          {/* Editable Interface Placeholder */}
-          <div className="mt-8 flex items-center gap-4 rounded-lg border border-dashed border-[#E5E7EB] bg-[#F8FAFC] p-4 sm:p-5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-white">
-              <ImagePlus className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[13px] font-medium text-[#1F2937]">
-                {project.placeholderLabel}
-              </p>
-              <p className="mt-0.5 text-[12px] leading-[1.5] text-[#64748B]">
-                {project.placeholderCaption}
-              </p>
-            </div>
+          {/* Interactive Bottom Panel Switcher */}
+          <div className="mt-8 flex flex-wrap gap-2 border-t border-[#E5E7EB] pt-5" role="tablist" aria-label={`${project.title} views`}>
+            {[
+              { id: 'live' as const, label: 'Live API Demo', icon: true },
+              { id: 'prd' as const, label: 'One-Page PRD & MVP', icon: false },
+            ].map((tab) => {
+              const selected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-md border px-3.5 py-2 text-[12.5px] font-medium transition-colors ${
+                    selected
+                      ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                      : 'border-[#CBD5E1] bg-white text-[#334155] hover:border-[#2563EB] hover:text-[#2563EB]'
+                  }`}
+                >
+                  {tab.icon && <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />}
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Right: Illustrative Product Workflow Flowchart */}
+        {/* Right: Always-visible Illustrative Product Workflow Flowchart */}
         <div className="flex flex-col border-t border-[#E5E7EB] bg-[#F1F5F9]/70 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-9">
           <div className="flex items-baseline justify-between gap-2">
             <p className="text-[12px] font-medium text-[#2563EB]">
@@ -148,6 +167,15 @@ function WorkflowCard({ project }: { project: AiWorkflowProject }) {
             {project.workflowNote}
           </p>
         </div>
+      </div>
+
+      {/* Expanded Bottom Panel: Live API Demo or One-Page PRD & MVP */}
+      <div className="border-t border-[#E5E7EB] bg-[#F8FAFC] p-6 sm:p-8 lg:p-10">
+        {activeTab === 'live' ? (
+          project.id === 'ai-interviewer' ? <AiInterviewerDemo /> : <AiStudioDemo />
+        ) : (
+          <OnePagePrdMvp data={prdData} variant="embedded" />
+        )}
       </div>
     </article>
   );

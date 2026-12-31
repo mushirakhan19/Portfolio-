@@ -82,7 +82,8 @@ test('contact options configure live Email, Phone, LinkedIn, and GitHub with edi
   assert.equal(isConnectPlaceholder(byId.phone), false);
   assert.equal(byId.linkedin.href, 'https://www.linkedin.com/in/mushirakhan/');
   assert.equal(isConnectPlaceholder(byId.linkedin), false);
-  assert.equal(isConnectPlaceholder(byId.resume), true);
+  assert.equal(byId.resume.href, '/assets/aistudio/Mushira_Khan_PM_CV1__5__03f49d01.pdf');
+  assert.equal(isConnectPlaceholder(byId.resume), false);
   assert.equal(byId.github.href, 'https://github.com/mushirakhan19');
   assert.equal(isConnectPlaceholder(byId.github), false);
 });

@@ -1,10 +1,13 @@
 import { JOB_APP_CASE_STUDY } from '../../data/caseStudies';
+import { PRD_MVP_BY_ID } from '../../data/prdMvp';
 import type { ProjectItem } from '../../data/portfolio';
 import {
   CaseStudyBackLink,
   CaseStudyFooterPager,
   EditorialImage,
 } from '../CaseStudyShared';
+import { AiInterviewerDemo } from '../LiveAiDemos';
+import { OnePagePrdMvp } from '../OnePagePrdMvp';
 
 interface JobAppCaseStudyProps {
   onBack: () => void;
@@ -226,6 +229,35 @@ export function JobAppCaseStudy({
           </div>
         </div>
       </section>
+
+      {/* Live Subscription AI Interviewer Sandbox */}
+      <section
+        aria-labelledby="job-app-live-ai-heading"
+        className="border-t border-[#E5E7EB] bg-[#F8F9FA] py-16 sm:py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-[66ch]">
+            <p className="text-[13px] font-medium text-[#2563EB]">
+              Live API · Subscription AI Module
+            </p>
+            <h2
+              id="job-app-live-ai-heading"
+              className="mt-2 font-display text-[clamp(1.85rem,3.2vw,2.5rem)] font-normal leading-[1.15] tracking-[-0.025em] text-[#1F2937]"
+            >
+              Try the live AI Interviewer.
+            </h2>
+            <p className="mt-3 text-[15px] leading-[1.68] text-[#334155]">
+              Experience the question-generation and structured evaluation workflow powered by a live server-side AI API.
+            </p>
+          </div>
+
+          <div className="mt-8">
+            <AiInterviewerDemo compact />
+          </div>
+        </div>
+      </section>
+
+      <OnePagePrdMvp data={PRD_MVP_BY_ID['job-app']} surface="subtle" />
 
       {/* Outcome */}
       <section

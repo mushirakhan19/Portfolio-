@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowDownRight } from 'lucide-react';
-import { SITE_PROFILE } from '../data/portfolio';
+import { ArrowDownRight, FileText } from 'lucide-react';
+import { RESUME_PDF_URL, SITE_PROFILE } from '../data/portfolio';
 
 export function Hero() {
   const [imageError, setImageError] = useState(false);
@@ -30,7 +30,7 @@ export function Hero() {
             {SITE_PROFILE.description}
           </p>
 
-          <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+          <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href="#work"
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#2563EB] px-7 py-3 text-[14px] font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#1D4ED8]"
@@ -43,6 +43,15 @@ export function Hero() {
               className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#CBD5E1] bg-transparent px-7 py-3 text-[14px] font-medium text-[#1F2937] whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-[#1F2937] hover:bg-[#EFF6FF]/60"
             >
               Contact Me
+            </a>
+            <a
+              href={RESUME_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 px-2 text-[14px] font-medium text-[#2563EB] underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[#1D4ED8]"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>View CV</span>
             </a>
           </div>
 

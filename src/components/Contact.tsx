@@ -72,7 +72,7 @@ export function Contact({
   const secondaryOptions = CONNECT_OPTIONS.filter(
     (option) => option.id === 'resume' || option.id === 'github',
   );
-  const socialOptions = (['email', 'phone', 'linkedin', 'github'] as const)
+  const socialOptions = (['email', 'phone', 'linkedin', 'github', 'resume'] as const)
     .map((id) => CONNECT_OPTIONS.find((option) => option.id === id))
     .filter((option): option is ConnectOption => Boolean(option));
 
@@ -139,10 +139,29 @@ export function Contact({
               <span>{option.ctaLabel}</span>
               <ActionIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
+          ) : option.id === 'resume' ? (
+            <>
+              <a
+                href={option.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={primaryBtnClasses}
+              >
+                <span>View CV</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={option.href}
+                download="Mushira_Khan_PM_CV.pdf"
+                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-md bg-[#2563EB] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#1D4ED8]"
+              >
+                <span>Download CV</span>
+                <FileDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </>
           ) : (
             <a
               href={option.href}
-              download={option.id === 'resume' ? true : undefined}
               target={isDirectHref ? undefined : '_blank'}
               rel={isDirectHref ? undefined : 'noopener noreferrer'}
               className={primaryBtnClasses}

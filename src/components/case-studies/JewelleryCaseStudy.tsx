@@ -1,11 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
 import { JEWELLERY_CASE_STUDY } from '../../data/caseStudies';
+import { PRD_MVP_BY_ID } from '../../data/prdMvp';
 import type { ProjectItem } from '../../data/portfolio';
 import {
   CaseStudyBackLink,
   CaseStudyFooterPager,
   EditorialImage,
 } from '../CaseStudyShared';
+import { OnePagePrdMvp } from '../OnePagePrdMvp';
 
 interface JewelleryCaseStudyProps {
   onBack: () => void;
@@ -231,6 +233,8 @@ export function JewelleryCaseStudy({
           </div>
         </div>
       </section>
+
+      <OnePagePrdMvp data={PRD_MVP_BY_ID.jewellery} surface="white" />
 
       {/* Outcome */}
       <section

@@ -1,3 +1,5 @@
+import { RESUME_PDF_URL } from './portfolio';
+
 export interface ProcessStage {
   id: string;
   number: string;
@@ -211,11 +213,11 @@ export const CONNECT_OPTIONS: readonly ConnectOption[] = [
     id: 'resume',
     eyebrow: 'RESUME',
     label: 'View My Resume',
-    displayValue: '[ADD MY RESUME PDF URL]',
-    ctaLabel: 'Download Resume',
-    href: '#resume-placeholder',
-    helperNote: 'Editable placeholder in src/data/sections.ts',
-    isPlaceholder: true,
+    displayValue: 'Mushira_Khan_PM_CV.pdf',
+    ctaLabel: 'Download CV',
+    href: RESUME_PDF_URL,
+    helperNote: 'View or download PDF resume',
+    isPlaceholder: false,
   },
   {
     id: 'github',

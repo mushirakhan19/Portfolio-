@@ -4,6 +4,7 @@ import {
   CAMPUSNEST_PROTOTYPE_LINK,
   type EditablePrototypeLink,
 } from '../../data/caseStudies';
+import { PRD_MVP_BY_ID } from '../../data/prdMvp';
 import type { ProjectItem } from '../../data/portfolio';
 import {
   CaseStudyBackLink,
@@ -11,6 +12,7 @@ import {
   EditableScreenshotFrame,
   EditorialImage,
 } from '../CaseStudyShared';
+import { OnePagePrdMvp } from '../OnePagePrdMvp';
 
 interface CampusNestCaseStudyProps {
   onBack: () => void;
@@ -342,6 +344,8 @@ export function CampusNestCaseStudy({
           </div>
         </div>
       </section>
+
+      <OnePagePrdMvp data={PRD_MVP_BY_ID.stayscope} surface="white" />
 
       {/* Outcome */}
       <section

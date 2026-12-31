@@ -97,7 +97,7 @@ export const SELECTED_WORK: readonly ProjectItem[] = [
     coverImage: '/src/assets/images/work_scentaro_cover_1798562657859.jpg',
     coverAlt:
       'Clear glass fragrance bottle with pale amber liquid and a matte muted plum cap on a limestone plinth in soft botanical shadow.',
-    liveUrl: 'https://d2c-di9aidm8r-project-ec2d.vercel.app/',
+    liveUrl: 'https://d2c-app-7bcq.vercel.app/',
   },
   {
     id: 'job-app',
@@ -164,9 +164,12 @@ export const PRODUCT_APPROACH: readonly ApproachStage[] = [
 ] as const;
 
 /**
- * Editable contact placeholders.
- * Replace the href and displayValue fields below with your live profile URL,
- * email address, and resume link before publishing.
+ * Single source of truth for the live CV PDF served from public/assets/aistudio/.
+ */
+export const RESUME_PDF_URL = '/assets/aistudio/Mushira_Khan_PM_CV1__5__03f49d01.pdf';
+
+/**
+ * Contact links shown in navigation and resume actions.
  */
 export const CONTACT_LINKS: readonly ContactLinkItem[] = [
   {
@@ -188,10 +191,10 @@ export const CONTACT_LINKS: readonly ContactLinkItem[] = [
   {
     id: 'resume',
     label: 'Resume',
-    displayValue: 'View Resume (PDF link)',
-    href: '#contact-resume-placeholder',
-    helperNote: 'Editable placeholder — attach your resume URL',
-    isPlaceholder: true,
+    displayValue: 'Mushira_Khan_PM_CV.pdf',
+    href: RESUME_PDF_URL,
+    helperNote: 'View or download PDF resume',
+    isPlaceholder: false,
   },
 ] as const;
 
